@@ -1,0 +1,91 @@
+/* Source stylesheet. Edit this, then run `npm run build` to regenerate /styles.css. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/inter-latin-var.woff2') format('woff2-variations'),
+       url('fonts/inter-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mobile touch polish */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-color: #09090b;
+  color: #f4f4f5;
+  overscroll-behavior-y: contain;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Progressive-overload card glow */
+@keyframes pulse-border {
+  0%, 100% { border-color: rgba(250, 204, 21, 0.35); }
+  50% { border-color: rgba(250, 204, 21, 0.9); }
+}
+.overload-glow {
+  animation: pulse-border 2.2s infinite ease-in-out;
+}
+
+/* Rest-over alarm: flashing bar that demands attention */
+@keyframes alarm-flash {
+  0%, 100% { background-color: #dc2626; }
+  50% { background-color: #7f1d1d; }
+}
+.alarm-flash {
+  animation: alarm-flash 0.6s infinite steps(1, end);
+}
+@keyframes alarm-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+.alarm-shake {
+  animation: alarm-shake 0.4s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alarm-flash { animation: none; background-color: #dc2626; }
+  .alarm-shake, .overload-glow { animation: none; }
+}
+
+/* Chart bars: the whole column is the tap target */
+.vol-col:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+  border-radius: 6px;
+}

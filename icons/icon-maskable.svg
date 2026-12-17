@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#09090b"/>
+  <g transform="translate(256 256) scale(0.72) translate(-256 -256)">
+    <path d="M110 256h292M145 186v140M367 186v140M105 212v88M407 212v88" stroke="#facc15" stroke-width="28" stroke-linecap="round"/>
+    <text x="256" y="425" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="68" fill="#ffffff" text-anchor="middle" letter-spacing="4">JAYRAM 2.o</text>
+  </g>
+</svg>
